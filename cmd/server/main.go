@@ -1,15 +1,10 @@
 package main
 
-import (
-	"time"
-)
+import "time"
 
 func main() {
-	// 別のゴルーチンで定期実行処理を開始
 	go startHourlyTask()
-
-	// メイン関数が終了しないようにブロック（本番では他の処理を行うなど）
-	select {}
+	startHTTPServer()
 }
 
 // 1時間ごとに実行される関数

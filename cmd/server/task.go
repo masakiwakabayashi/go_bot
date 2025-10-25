@@ -18,26 +18,32 @@ const (
 
 // 実際に実行したい処理
 func doTask() {
+	if err := postToBluesky("こんにちは"); err != nil {
+		log.Printf("failed scheduled Bluesky post: %v", err)
+		return
+	}
+
+	log.Println("posted 'こんにちは' to Bluesky")
+}
+
+func postToBluesky(text string) error {
 	identifier := os.Getenv("BLUESKY_IDENTIFIER")
 	password := os.Getenv("BLUESKY_PASSWORD")
 	if identifier == "" || password == "" {
-		log.Println("Bluesky credentials not provided; skipping post")
-		return
+		return fmt.Errorf("Bluesky credentials not provided")
 	}
 
 	client := &http.Client{Timeout: 10 * time.Second}
 	accessToken, did, err := blueskyLogin(client, identifier, password)
 	if err != nil {
-		log.Printf("failed to authenticate with Bluesky: %v", err)
-		return
+		return fmt.Errorf("authenticate with Bluesky: %w", err)
 	}
 
-	if err := blueskyCreatePost(client, did, accessToken, "こんにちは"); err != nil {
-		log.Printf("failed to post to Bluesky: %v", err)
-		return
+	if err := blueskyCreatePost(client, did, accessToken, text); err != nil {
+		return fmt.Errorf("post to Bluesky: %w", err)
 	}
 
-	log.Println("posted 'こんにちは' to Bluesky")
+	return nil
 }
 
 func blueskyLogin(client *http.Client, identifier, password string) (string, string, error) {
