@@ -3,6 +3,8 @@ package main
 import (
 	"log"
 	"net/http"
+	"fmt"
+	"os"
 )
 
 func startHTTPServer() {
@@ -21,21 +23,8 @@ func startHTTPServer() {
 	}
 }
 
-func handleRoot(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path != "/" {
-		http.NotFound(w, r)
-		return
-	}
-
-	if r.Method != http.MethodGet {
-		w.Header().Set("Allow", http.MethodGet)
-		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
-
-	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-	_, err := w.Write([]byte("Bluesky poster server is running."))
-	if err != nil {
-		log.Printf("failed to write root response: %v", err)
-	}
+func handleRoot() {
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = fmt.Fprint(w, "Hello, 世界！")
+	})
 }
