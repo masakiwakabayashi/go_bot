@@ -4,7 +4,6 @@ import (
 	"log"
 	"net/http"
 	"fmt"
-	"os"
 )
 
 func startHTTPServer() {
@@ -23,8 +22,6 @@ func startHTTPServer() {
 	}
 }
 
-func handleRoot() {
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		_, _ = fmt.Fprint(w, "Hello, 世界！")
-	})
+func handleRoot(w http.ResponseWriter, r *http.Request) {
+	_, _ = fmt.Fprint(w, "Hello, 世界！")
 }
